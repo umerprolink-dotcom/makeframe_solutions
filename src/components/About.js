@@ -16,21 +16,38 @@ export default function About() {
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from(".about-eyebrow, .about-heading, .about-copy, .about-note", {
+      gsap.from(".about-text", {
         opacity: 0,
-        y: 40,
-        duration: 0.8,
-        stagger: 0.12,
+        x: -100,
+        duration: 1,
         ease: "power3.out",
         scrollTrigger: { trigger: sectionRef.current, start: "top 75%" },
+      });
+
+      gsap.from(".about-eyebrow, .about-heading, .about-copy, .about-note", {
+        opacity: 0,
+        y: 24,
+        duration: 0.7,
+        stagger: 0.1,
+        ease: "power3.out",
+        scrollTrigger: { trigger: sectionRef.current, start: "top 75%" },
+      });
+
+      gsap.from(".about-stats", {
+        opacity: 0,
+        x: 100,
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: { trigger: ".about-stats", start: "top 85%" },
       });
 
       gsap.from(".about-stat", {
         opacity: 0,
         y: 30,
+        scale: 0.85,
         duration: 0.7,
         stagger: 0.12,
-        ease: "power3.out",
+        ease: "back.out(1.5)",
         scrollTrigger: { trigger: ".about-stats", start: "top 82%" },
       });
 
@@ -50,8 +67,9 @@ export default function About() {
 
       if (!prefersReducedMotion) {
         gsap.to(motifRef.current, {
-          yPercent: -18,
-          rotate: 8,
+          yPercent: -30,
+          xPercent: -8,
+          rotate: 45,
           ease: "none",
           scrollTrigger: { trigger: sectionRef.current, start: "top bottom", end: "bottom top", scrub: 0.6 },
         });

@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect, useState } from "react";
 import { HiOutlineMenu, HiOutlineX } from "react-icons/hi";
 import Logo from "./Logo";
+import { gsap } from "../utils/gsapSetup";
 import "./Navbar.css";
 
 const LINKS = [
@@ -27,6 +28,13 @@ export default function Navbar() {
       document.body.style.overflow = "";
     };
   }, [menuOpen]);
+
+  useLayoutEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from(".navbar", { y: -30, opacity: 0, duration: 0.8, delay: 0.15, ease: "power3.out" });
+    });
+    return () => ctx.revert();
+  }, []);
 
   const handleNavClick = () => setMenuOpen(false);
 

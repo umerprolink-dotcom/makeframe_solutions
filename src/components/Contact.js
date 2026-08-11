@@ -22,10 +22,18 @@ export default function Contact() {
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
+      gsap.from(".contact-info", {
+        opacity: 0,
+        x: -110,
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: { trigger: sectionRef.current, start: "top 75%" },
+      });
+
       gsap.from(".contact-eyebrow, .contact-heading, .contact-copy, .contact-info-item, .contact-socials", {
         opacity: 0,
-        y: 36,
-        duration: 0.75,
+        y: 24,
+        duration: 0.7,
         stagger: 0.1,
         ease: "power3.out",
         scrollTrigger: { trigger: sectionRef.current, start: "top 75%" },
@@ -33,15 +41,18 @@ export default function Contact() {
 
       gsap.from(".contact-form", {
         opacity: 0,
-        y: 46,
-        duration: 0.8,
+        x: 110,
+        duration: 1,
         ease: "power3.out",
         scrollTrigger: { trigger: sectionRef.current, start: "top 70%" },
       });
 
       if (!prefersReducedMotion) {
         gsap.to(blobRef.current, {
-          yPercent: -25,
+          yPercent: -45,
+          xPercent: -18,
+          rotate: 30,
+          scale: 1.15,
           ease: "none",
           scrollTrigger: { trigger: sectionRef.current, start: "top bottom", end: "bottom top", scrub: 0.6 },
         });

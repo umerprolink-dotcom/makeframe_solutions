@@ -18,18 +18,24 @@ export default function Hero() {
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.from(".hero-eyebrow", { opacity: 0, y: 20, duration: 0.7 })
-        .from(".hero-line", { opacity: 0, y: 60, duration: 0.9, stagger: 0.12 }, "-=0.4")
-        .from(".hero-copy", { opacity: 0, y: 24, duration: 0.7 }, "-=0.5")
-        .from(".hero-ctas > *", { opacity: 0, y: 20, duration: 0.6, stagger: 0.1 }, "-=0.45")
-        .from(".hero-visual", { opacity: 0, scale: 0.85, duration: 1 }, "-=0.9")
-        .from(".hero-stat-card", { opacity: 0, y: 30, stagger: 0.12, duration: 0.6 }, "-=0.5")
+      const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+      tl.from(".hero-eyebrow", { opacity: 0, x: -40, duration: 0.7 })
+        .from(".hero-line-1", { opacity: 0, x: -110, duration: 1 }, "-=0.35")
+        .from(".hero-line-2", { opacity: 0, scale: 0.7, duration: 0.9, ease: "back.out(1.6)" }, "-=0.65")
+        .from(".hero-line-3", { opacity: 0, x: 110, duration: 1 }, "-=0.7")
+        .from(".hero-copy", { opacity: 0, y: 24, duration: 0.7 }, "-=0.45")
+        .from(".hero-ctas > *", { opacity: 0, y: 20, duration: 0.6, stagger: 0.1 }, "-=0.4")
+        .from(".hero-visual", { opacity: 0, x: 140, rotate: 8, scale: 0.85, duration: 1.1 }, "-=1.1")
+        .from(
+          ".hero-stat-card",
+          { opacity: 0, x: 60, y: -20, duration: 0.7, stagger: { each: 0.15, from: "random" } },
+          "-=0.6"
+        )
         .from(".hero-scroll-cue", { opacity: 0, duration: 0.6 }, "-=0.2");
 
       if (!prefersReducedMotion) {
         gsap.to(".hero-stat-card", {
-          y: "-=10",
+          y: "-=12",
           duration: 2.6,
           ease: "sine.inOut",
           repeat: -1,
@@ -37,28 +43,17 @@ export default function Hero() {
           stagger: { each: 0.4, from: "random" },
         });
 
-        gsap.to(blobARef.current, {
-          yPercent: 30,
-          xPercent: 8,
-          ease: "none",
+        const exitTl = gsap.timeline({
           scrollTrigger: { trigger: sectionRef.current, start: "top top", end: "bottom top", scrub: 0.6 },
         });
-        gsap.to(blobBRef.current, {
-          yPercent: -20,
-          xPercent: -10,
-          ease: "none",
-          scrollTrigger: { trigger: sectionRef.current, start: "top top", end: "bottom top", scrub: 0.6 },
-        });
-        gsap.to(gridRef.current, {
-          yPercent: 15,
-          ease: "none",
-          scrollTrigger: { trigger: sectionRef.current, start: "top top", end: "bottom top", scrub: 0.6 },
-        });
-        gsap.to(".hero-visual-inner", {
-          yPercent: -12,
-          ease: "none",
-          scrollTrigger: { trigger: sectionRef.current, start: "top top", end: "bottom top", scrub: 0.6 },
-        });
+        exitTl
+          .to(".hero-content", { yPercent: -35, x: -60, opacity: 0.15, ease: "none" }, 0)
+          .to(".hero-visual", { yPercent: 18, x: 60, scale: 0.8, opacity: 0.15, ease: "none" }, 0)
+          .to(blobARef.current, { yPercent: 55, xPercent: 20, rotate: 35, ease: "none" }, 0)
+          .to(blobBRef.current, { yPercent: -35, xPercent: -22, rotate: -25, ease: "none" }, 0)
+          .to(gridRef.current, { yPercent: 22, ease: "none" }, 0)
+          .to(".hero-visual-inner", { yPercent: -16, ease: "none" }, 0)
+          .to(".hero-scroll-cue", { opacity: 0, ease: "none" }, 0);
       }
     }, sectionRef);
 
@@ -77,9 +72,9 @@ export default function Hero() {
         <div className="hero-content">
           <span className="eyebrow hero-eyebrow">Digital Design & Development Agency</span>
           <h1 className="hero-heading">
-            <span className="hero-line">We Make</span>
-            <span className="hero-line gradient-text">The Frame</span>
-            <span className="hero-line">For Your Brand</span>
+            <span className="hero-line hero-line-1">We Make</span>
+            <span className="hero-line hero-line-2 gradient-text">The Frame</span>
+            <span className="hero-line hero-line-3">For Your Brand</span>
           </h1>
           <p className="hero-copy">
             MakeFrame Solutions designs and builds websites, brands, and digital products
