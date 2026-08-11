@@ -28,28 +28,43 @@ export default function Footer() {
           <div className="footer-brand">
             <Logo size={38} withTagline />
             <p className="footer-tagline">
-              A digital agency crafting websites, brands, and products that grow with you.
+              Premium digital experiences crafted with clarity, motion, and modern typography.
             </p>
           </div>
 
-          <nav className="footer-links" aria-label="Footer">
-            {LINKS.map((link) => (
-              <a key={link.href} href={link.href}>
-                {link.label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="footer-socials">
-            {SOCIALS.map((social) => {
-              const Icon = social.icon;
-              return (
-                <a key={social.label} href={social.href} aria-label={social.label}>
-                  <Icon size={16} />
+          <div className="footer-links">
+            <h4>Explore</h4>
+            <nav aria-label="Footer Navigation">
+              {LINKS.map((link) => (
+                <a key={link.href} href={link.href}>
+                  {link.label}
                 </a>
-              );
-            })}
+              ))}
+            </nav>
           </div>
+
+          <div className="footer-connect">
+            <h4>Connect</h4>
+            <div className="footer-socials">
+              {SOCIALS.map((social) => {
+                const Icon = social.icon;
+                return (
+                  <a key={social.label} href={social.href} aria-label={social.label}>
+                    <Icon size={16} />
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        <div className="footer-cta">
+          <p>
+            Ready to turn your next idea into a powerful brand experience? Let’s build a memorable digital product together.
+          </p>
+          <a className="footer-cta-btn" href="#contact">
+            Start a project
+          </a>
         </div>
 
         <div className="footer-bottom">
