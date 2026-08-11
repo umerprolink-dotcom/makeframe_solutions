@@ -1,0 +1,38 @@
+.logo-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-mark--glow {
+  filter: drop-shadow(0 0 14px rgba(111, 99, 245, 0.45));
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logo-wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.logo-wordmark-make {
+  color: var(--c-green);
+}
+
+.logo-wordmark-frame {
+  color: var(--c-text);
+}
+
+.logo-tagline {
+  margin-top: 3px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: var(--c-purple-light);
+}
