@@ -1,10 +1,12 @@
 import React, { useLayoutEffect, useRef } from "react";
 import services from "../data/services";
 import { gsap } from "../utils/gsapSetup";
+import useTilt from "../utils/useTilt";
 import "./Services.css";
 
 export default function Services() {
   const sectionRef = useRef(null);
+  const tilt = useTilt(8);
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
@@ -17,13 +19,21 @@ export default function Services() {
         scrollTrigger: { trigger: sectionRef.current, start: "top 75%" },
       });
 
-      gsap.from(".service-card", {
-        opacity: 0,
-        y: 50,
-        duration: 0.7,
-        stagger: 0.1,
-        ease: "power3.out",
-        scrollTrigger: { trigger: ".services-grid", start: "top 82%" },
+      gsap.utils.toArray(".service-card").forEach((card, i) => {
+        const col = i % 3;
+        const fromVars =
+          col === 0
+            ? { x: -100, opacity: 0 }
+            : col === 2
+            ? { x: 100, opacity: 0 }
+            : { y: 80, opacity: 0, scale: 0.9 };
+
+        gsap.from(card, {
+          ...fromVars,
+          duration: 0.9,
+          ease: "power3.out",
+          scrollTrigger: { trigger: card, start: "top 88%" },
+        });
       });
     }, sectionRef);
 
@@ -47,7 +57,12 @@ export default function Services() {
           {services.map((service) => {
             const Icon = service.icon;
             return (
-              <div key={service.title} className="service-card">
+              <div
+                key={service.title}
+                className="service-card"
+                onMouseMove={tilt.onMouseMove}
+                onMouseLeave={tilt.onMouseLeave}
+              >
                 <div className="service-icon">
                   <Icon size={26} />
                 </div>

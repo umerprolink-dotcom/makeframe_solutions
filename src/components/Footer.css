@@ -1,7 +1,9 @@
 .footer {
   position: relative;
-  padding: 60px 0 30px;
+  padding: 64px 0 30px;
   border-top: 1px solid var(--c-border);
+  background: linear-gradient(180deg, var(--c-bg) 0%, var(--c-bg-elevated) 55%, var(--c-bg-elevated-2) 100%);
+  overflow: hidden;
 }
 
 .footer::before {
@@ -10,12 +12,28 @@
   top: -1px;
   left: 0;
   right: 0;
-  height: 1px;
+  height: 2px;
   background: var(--gradient-brand);
-  opacity: 0.5;
+  opacity: 0.7;
+  z-index: 1;
+}
+
+.footer::after {
+  content: "";
+  position: absolute;
+  top: -240px;
+  left: 50%;
+  width: 820px;
+  height: 460px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(111, 99, 245, 0.22) 0%, rgba(124, 193, 66, 0.12) 45%, transparent 72%);
+  filter: blur(20px);
+  pointer-events: none;
 }
 
 .footer-inner {
+  position: relative;
+  z-index: 1;
   width: var(--container-w);
   margin: 0 auto;
 }
@@ -99,14 +117,15 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: var(--c-bg-elevated);
-  border: 1px solid var(--c-border);
-  transition: transform 0.25s ease, border-color 0.25s ease;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--c-border-strong);
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
 }
 
 .footer-top-btn:hover {
   transform: translateY(-3px);
   border-color: var(--c-purple-light);
+  background: var(--gradient-brand-soft);
 }
 
 @media (max-width: 720px) {

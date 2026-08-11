@@ -2,10 +2,25 @@ import React, { useLayoutEffect, useRef } from "react";
 import { HiOutlineArrowUpRight } from "react-icons/hi2";
 import works from "../data/works";
 import { gsap, prefersReducedMotion } from "../utils/gsapSetup";
+import useTilt from "../utils/useTilt";
 import "./Works.css";
+
+const COLUMN_DRIFT = [22, -30, 16];
 
 export default function Works() {
   const sectionRef = useRef(null);
+  const tilt = useTilt(6);
+
+  const handleCardEnter = (e) => {
+    const thumb = e.currentTarget.querySelector(".work-thumb");
+    gsap.to(thumb, { scale: 1.08, duration: 0.6, ease: "power3.out", overwrite: "auto" });
+  };
+
+  const handleCardLeave = (e) => {
+    const thumb = e.currentTarget.querySelector(".work-thumb");
+    gsap.to(thumb, { scale: 1, duration: 0.6, ease: "power3.out", overwrite: "auto" });
+    tilt.onMouseLeave(e);
+  };
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
@@ -18,19 +33,39 @@ export default function Works() {
         scrollTrigger: { trigger: sectionRef.current, start: "top 75%" },
       });
 
-      gsap.from(".work-card", {
-        opacity: 0,
-        y: 60,
-        duration: 0.75,
-        stagger: 0.12,
-        ease: "power3.out",
-        scrollTrigger: { trigger: ".works-grid", start: "top 82%" },
+      gsap.utils.toArray(".work-card").forEach((card, i) => {
+        const col = i % 3;
+        const fromVars =
+          col === 0
+            ? { x: -90, opacity: 0 }
+            : col === 2
+            ? { x: 90, opacity: 0 }
+            : { y: 70, opacity: 0, scale: 0.92 };
+
+        gsap.from(card, {
+          ...fromVars,
+          duration: 0.85,
+          ease: "power3.out",
+          scrollTrigger: { trigger: card, start: "top 88%" },
+        });
+
+        const wrap = card.querySelector(".work-thumb-wrap");
+        gsap.fromTo(
+          wrap,
+          { clipPath: col === 2 ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)" },
+          {
+            clipPath: "inset(0 0 0 0)",
+            duration: 1,
+            ease: "power4.out",
+            scrollTrigger: { trigger: card, start: "top 88%" },
+          }
+        );
       });
 
       if (!prefersReducedMotion) {
         gsap.utils.toArray(".work-thumb").forEach((thumb) => {
           gsap.to(thumb, {
-            yPercent: -12,
+            yPercent: -14,
             ease: "none",
             scrollTrigger: {
               trigger: thumb.closest(".work-card"),
@@ -38,6 +73,14 @@ export default function Works() {
               end: "bottom top",
               scrub: 0.6,
             },
+          });
+        });
+
+        gsap.utils.toArray(".work-card").forEach((card, i) => {
+          gsap.to(card, {
+            y: COLUMN_DRIFT[i % 3],
+            ease: "none",
+            scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: 0.7 },
           });
         });
       }
@@ -59,7 +102,13 @@ export default function Works() {
 
         <div className="works-grid">
           {works.map((work) => (
-            <article key={work.title} className="work-card">
+            <article
+              key={work.title}
+              className="work-card"
+              onMouseEnter={handleCardEnter}
+              onMouseMove={tilt.onMouseMove}
+              onMouseLeave={handleCardLeave}
+            >
               <div className="work-thumb-wrap">
                 <div className="work-thumb" style={{ background: work.gradient }} />
                 <div className="work-overlay">
