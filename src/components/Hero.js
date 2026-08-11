@@ -48,7 +48,7 @@ export default function Hero() {
         });
         exitTl
           .to(".hero-content", { yPercent: -35, x: -60, opacity: 0.15, ease: "none" }, 0)
-          .to(".hero-visual", { yPercent: 18, x: 60, scale: 0.8, opacity: 0.15, ease: "none" }, 0)
+          .to(".hero-visual", { yPercent: 18, x: 60, scale: 0.8, ease: "none" }, 0)
           .to(blobARef.current, { yPercent: 55, xPercent: 20, rotate: 35, ease: "none" }, 0)
           .to(blobBRef.current, { yPercent: -35, xPercent: -22, rotate: -25, ease: "none" }, 0)
           .to(gridRef.current, { yPercent: 22, ease: "none" }, 0)
