@@ -32,8 +32,8 @@ export default function Contact() {
 
       gsap.from(".contact-eyebrow, .contact-heading, .contact-copy, .contact-info-item, .contact-socials", {
         opacity: 0,
-        y: 24,
-        duration: 0.7,
+        y: 44,
+        duration: 0.75,
         stagger: 0.1,
         ease: "power3.out",
         scrollTrigger: { trigger: sectionRef.current, start: "top 75%" },
@@ -41,7 +41,7 @@ export default function Contact() {
 
       gsap.from(".contact-form", {
         opacity: 0,
-        x: 110,
+        y: -46,
         duration: 1,
         ease: "power3.out",
         scrollTrigger: { trigger: sectionRef.current, start: "top 70%" },

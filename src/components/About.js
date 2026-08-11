@@ -18,7 +18,7 @@ export default function About() {
     const ctx = gsap.context(() => {
       gsap.from(".about-text", {
         opacity: 0,
-        x: -100,
+        y: 48,
         duration: 1,
         ease: "power3.out",
         scrollTrigger: { trigger: sectionRef.current, start: "top 75%" },
@@ -35,7 +35,7 @@ export default function About() {
 
       gsap.from(".about-stats", {
         opacity: 0,
-        x: 100,
+        y: -52,
         duration: 1,
         ease: "power3.out",
         scrollTrigger: { trigger: ".about-stats", start: "top 85%" },

@@ -26,7 +26,7 @@ export default function Works() {
     const ctx = gsap.context(() => {
       gsap.from(".works-eyebrow, .works-heading, .works-copy", {
         opacity: 0,
-        y: 36,
+        y: 52,
         duration: 0.8,
         stagger: 0.1,
         ease: "power3.out",
@@ -35,16 +35,10 @@ export default function Works() {
 
       gsap.utils.toArray(".work-card").forEach((card, i) => {
         const col = i % 3;
-        const fromVars =
-          col === 0
-            ? { x: -90, opacity: 0 }
-            : col === 2
-            ? { x: 90, opacity: 0 }
-            : { y: 70, opacity: 0, scale: 0.92 };
-
         gsap.from(card, {
-          ...fromVars,
-          duration: 0.85,
+          opacity: 0,
+          y: -68,
+          duration: 0.9,
           ease: "power3.out",
           scrollTrigger: { trigger: card, start: "top 88%" },
         });

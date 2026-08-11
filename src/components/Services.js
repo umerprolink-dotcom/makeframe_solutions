@@ -12,25 +12,18 @@ export default function Services() {
     const ctx = gsap.context(() => {
       gsap.from(".services-eyebrow, .services-heading, .services-copy", {
         opacity: 0,
-        y: 36,
+        y: 52,
         duration: 0.8,
         stagger: 0.1,
         ease: "power3.out",
         scrollTrigger: { trigger: sectionRef.current, start: "top 75%" },
       });
 
-      gsap.utils.toArray(".service-card").forEach((card, i) => {
-        const col = i % 3;
-        const fromVars =
-          col === 0
-            ? { x: -100, opacity: 0 }
-            : col === 2
-            ? { x: 100, opacity: 0 }
-            : { y: 80, opacity: 0, scale: 0.9 };
-
+      gsap.utils.toArray(".service-card").forEach((card) => {
         gsap.from(card, {
-          ...fromVars,
-          duration: 0.9,
+          opacity: 0,
+          y: -64,
+          duration: 0.95,
           ease: "power3.out",
           scrollTrigger: { trigger: card, start: "top 88%" },
         });
