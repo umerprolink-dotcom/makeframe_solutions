@@ -1,22 +1,16 @@
 import React, { useLayoutEffect, useRef } from "react";
-import { HiOutlineArrowUp } from "react-icons/hi";
-import { FaLinkedinIn, FaInstagram, FaDribbble, FaXTwitter } from "react-icons/fa6";
+import { HiOutlineArrowUp, HiOutlineMail } from "react-icons/hi";
+import { FaWhatsapp } from "react-icons/fa6";
 import Logo from "./Logo";
 import { gsap } from "../utils/gsapSetup";
+import { contact, hero } from "../data/content";
 import "./Footer.css";
 
 const LINKS = [
+  { href: "#proof", label: "Proof" },
+  { href: "#build", label: "What I Build" },
   { href: "#about", label: "About" },
-  { href: "#services", label: "Services" },
-  { href: "#work", label: "Work" },
   { href: "#contact", label: "Contact" },
-];
-
-const SOCIALS = [
-  { icon: FaLinkedinIn, label: "LinkedIn", href: "#" },
-  { icon: FaInstagram, label: "Instagram", href: "#" },
-  { icon: FaDribbble, label: "Dribbble", href: "#" },
-  { icon: FaXTwitter, label: "X / Twitter", href: "#" },
 ];
 
 export default function Footer() {
@@ -40,7 +34,7 @@ export default function Footer() {
         ease: "power3.out",
         scrollTrigger: { trigger: footerRef.current, start: "top 90%" },
       });
-      gsap.from(".footer-socials", {
+      gsap.from(".footer-connect", {
         opacity: 0,
         x: 60,
         duration: 0.8,
@@ -66,7 +60,7 @@ export default function Footer() {
           <div className="footer-brand">
             <Logo size={38} withTagline />
             <p className="footer-tagline">
-              Premium digital experiences crafted with clarity, motion, and modern typography.
+              AI-built trading tools for traders — from a former FX trading mentor.
             </p>
           </div>
 
@@ -83,30 +77,22 @@ export default function Footer() {
 
           <div className="footer-connect">
             <h4>Connect</h4>
-            <div className="footer-socials">
-              {SOCIALS.map((social) => {
-                const Icon = social.icon;
-                return (
-                  <a key={social.label} href={social.href} aria-label={social.label}>
-                    <Icon size={16} />
-                  </a>
-                );
-              })}
-            </div>
+            <a
+              href={hero.ctaSecondary.href}
+              className="footer-contact-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FaWhatsapp size={16} /> WhatsApp
+            </a>
+            <a href={contact.emailHref} className="footer-contact-link">
+              <HiOutlineMail size={16} /> {contact.email}
+            </a>
           </div>
         </div>
 
-        <div className="footer-cta">
-          <p>
-            Ready to turn your next idea into a powerful brand experience? Let’s build a memorable digital product together.
-          </p>
-          <a className="footer-cta-btn" href="#contact">
-            Start a project
-          </a>
-        </div>
-
         <div className="footer-bottom">
-          <span>© {year} MakeFrame Solutions. All rights reserved.</span>
+          <span>© {year} Makeframe Solutions. All rights reserved.</span>
           <a href="#top" className="footer-top-btn" aria-label="Back to top">
             <HiOutlineArrowUp />
           </a>

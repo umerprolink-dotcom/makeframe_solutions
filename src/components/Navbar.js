@@ -1,13 +1,15 @@
 import React, { useEffect, useLayoutEffect, useState } from "react";
 import { HiOutlineMenu, HiOutlineX } from "react-icons/hi";
+import { FaWhatsapp } from "react-icons/fa6";
 import Logo from "./Logo";
 import { gsap } from "../utils/gsapSetup";
+import { hero } from "../data/content";
 import "./Navbar.css";
 
 const LINKS = [
+  { href: "#proof", label: "Proof" },
+  { href: "#build", label: "What I Build" },
   { href: "#about", label: "About" },
-  { href: "#services", label: "Services" },
-  { href: "#work", label: "Work" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -53,8 +55,13 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <a href="#contact" className="btn btn-primary navbar-cta">
-          Start a Project
+        <a
+          href={hero.ctaSecondary.href}
+          className="btn btn-primary navbar-cta"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <FaWhatsapp /> WhatsApp
         </a>
 
         <button
@@ -73,8 +80,14 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
-          <a href="#contact" className="btn btn-primary" onClick={handleNavClick}>
-            Start a Project
+          <a
+            href={hero.ctaSecondary.href}
+            className="btn btn-primary"
+            onClick={handleNavClick}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <FaWhatsapp /> WhatsApp
           </a>
         </nav>
       </div>

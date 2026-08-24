@@ -3,9 +3,9 @@ import Lenis from "lenis";
 import "./App.css";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import About from "./components/About";
+import Proof from "./components/Proof";
 import Services from "./components/Services";
-import Works from "./components/Works";
+import About from "./components/About";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import { gsap, ScrollTrigger, prefersReducedMotion } from "./utils/gsapSetup";
@@ -38,9 +38,9 @@ function App() {
       <Navbar />
       <main>
         <Hero />
-        <About />
+        <Proof />
         <Services />
-        <Works />
+        <About />
         <Contact />
       </main>
       <Footer />

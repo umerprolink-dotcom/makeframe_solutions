@@ -47,8 +47,7 @@
   color: var(--c-text);
 }
 
-.footer-links,
-.footer-connect {
+.footer-links {
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -78,64 +77,23 @@
   color: var(--c-purple-light);
 }
 
-.footer-socials {
+.footer-connect {
   display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 14px;
 }
 
-.footer-socials a {
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--c-text);
-  transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease, background 0.25s ease;
-}
-
-.footer-socials a:hover {
-  border-color: var(--c-purple-light);
-  color: var(--c-purple-light);
-  background: rgba(111, 99, 245, 0.12);
-  transform: translateY(-3px);
-}
-
-.footer-cta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 22px;
-  padding: 32px 0;
-}
-
-.footer-cta p {
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.8;
-  color: var(--c-text-muted);
-  max-width: 720px;
-}
-
-.footer-cta-btn {
+.footer-contact-link {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding: 14px 26px;
-  border-radius: 999px;
-  background: var(--gradient-brand);
-  color: #08090b;
-  font-weight: 700;
+  gap: 9px;
   font-size: 0.95rem;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  color: var(--c-text-muted);
+  transition: color 0.25s ease;
 }
 
-.footer-cta-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 16px 32px rgba(111, 99, 245, 0.18);
+.footer-contact-link:hover {
+  color: var(--c-purple-light);
 }
 
 .footer-bottom {
@@ -143,7 +101,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding-top: 16px;
+  padding-top: 30px;
   font-size: 0.9rem;
   color: var(--c-text-faint);
 }
@@ -171,11 +129,6 @@
   .footer-top {
     grid-template-columns: 1fr;
     gap: 28px;
-  }
-
-  .footer-cta {
-    flex-direction: column;
-    align-items: stretch;
   }
 }
 

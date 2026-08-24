@@ -69,12 +69,9 @@
 }
 
 .hero-heading {
-  font-size: clamp(2.6rem, 5.4vw, 4.6rem);
+  font-size: clamp(2.1rem, 4.2vw, 3.4rem);
   font-weight: 700;
-}
-
-.hero-line {
-  display: block;
+  max-width: 720px;
 }
 
 .hero-copy {
@@ -139,44 +136,32 @@
   mask-composite: exclude;
 }
 
-.hero-stat-card {
+.hero-badge {
   position: absolute;
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 14px 18px;
-  border-radius: 16px;
-  background: rgba(18, 20, 23, 0.65);
+  align-items: center;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: rgba(18, 20, 23, 0.7);
   border: 1px solid var(--c-border);
   backdrop-filter: blur(16px) saturate(140%);
   box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.6);
-}
-
-.hero-stat-value {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.3rem;
-}
-
-.hero-stat-label {
-  font-size: 0.72rem;
-  color: var(--c-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--c-text);
   white-space: nowrap;
 }
 
-.card-top {
-  top: 0;
-  right: 10%;
+.hero-badge-0 {
+  top: 6%;
+  right: 4%;
 }
 
-.card-right {
-  top: 46%;
-  right: -6%;
-}
-
-.card-bottom {
-  bottom: 4%;
-  left: 4%;
+.hero-badge-1 {
+  bottom: 8%;
+  left: 0;
 }
 
 .hero-scroll-cue {
@@ -236,22 +221,15 @@
     min-height: 380px;
     margin-top: 20px;
   }
-
-  .card-right {
-    right: 2%;
-  }
 }
 
 @media (max-width: 520px) {
-  .hero-stat-card {
-    padding: 10px 14px;
+  .hero-badge {
+    padding: 9px 14px;
+    font-size: 0.7rem;
   }
 
-  .hero-stat-value {
-    font-size: 1.05rem;
-  }
-
-  .card-top {
+  .hero-badge-0 {
     right: 0;
   }
 }

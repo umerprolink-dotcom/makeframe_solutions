@@ -3,6 +3,6 @@ import App from './App';
 
 test('renders the hero headline', () => {
   render(<App />);
-  const heading = screen.getByText(/the frame/i);
+  const heading = screen.getByText(/trading tools/i);
   expect(heading).toBeInTheDocument();
 });

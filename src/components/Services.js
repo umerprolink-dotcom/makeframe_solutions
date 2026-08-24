@@ -1,32 +1,29 @@
 import React, { useLayoutEffect, useRef } from "react";
-import services from "../data/services";
+import { services, buildSection } from "../data/content";
 import { gsap } from "../utils/gsapSetup";
-import useTilt from "../utils/useTilt";
 import "./Services.css";
 
 export default function Services() {
   const sectionRef = useRef(null);
-  const tilt = useTilt(8);
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
       gsap.from(".services-eyebrow, .services-heading, .services-copy", {
         opacity: 0,
-        y: 52,
-        duration: 0.8,
+        y: 40,
+        duration: 0.7,
         stagger: 0.1,
         ease: "power3.out",
-        scrollTrigger: { trigger: sectionRef.current, start: "top 75%" },
+        scrollTrigger: { trigger: sectionRef.current, start: "top 80%" },
       });
 
-      gsap.utils.toArray(".service-card").forEach((card) => {
-        gsap.from(card, {
-          opacity: 0,
-          y: -64,
-          duration: 0.95,
-          ease: "power3.out",
-          scrollTrigger: { trigger: card, start: "top 88%" },
-        });
+      gsap.from(".service-item", {
+        opacity: 0,
+        y: 24,
+        duration: 0.6,
+        stagger: 0.08,
+        ease: "power3.out",
+        scrollTrigger: { trigger: ".services-grid", start: "top 88%" },
       });
     }, sectionRef);
 
@@ -34,36 +31,21 @@ export default function Services() {
   }, []);
 
   return (
-    <section id="services" className="services" ref={sectionRef}>
+    <section id="build" className="services" ref={sectionRef}>
       <div className="services-inner">
         <div className="services-header">
-          <span className="eyebrow services-eyebrow">What We Do</span>
-          <h2 className="services-heading">
-            Services built to take your brand from idea to <span className="gradient-text">impact</span>.
-          </h2>
-          <p className="services-copy">
-            Every engagement is scoped around outcomes — not deliverables for their own sake.
-          </p>
+          <span className="eyebrow services-eyebrow">{buildSection.eyebrow}</span>
+          <h2 className="services-heading">{buildSection.heading}</h2>
+          <p className="services-copy">{buildSection.copy}</p>
         </div>
 
         <div className="services-grid">
-          {services.map((service) => {
-            const Icon = service.icon;
-            return (
-              <div
-                key={service.title}
-                className="service-card"
-                onMouseMove={tilt.onMouseMove}
-                onMouseLeave={tilt.onMouseLeave}
-              >
-                <div className="service-icon">
-                  <Icon size={26} />
-                </div>
-                <h3 className="service-title">{service.title}</h3>
-                <p className="service-description">{service.description}</p>
-              </div>
-            );
-          })}
+          {services.map((service) => (
+            <div key={service.title} className="service-item">
+              <h3 className="service-title">{service.title}</h3>
+              <p className="service-description">{service.description}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
